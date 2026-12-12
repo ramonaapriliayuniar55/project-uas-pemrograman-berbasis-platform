@@ -37,6 +37,22 @@ export function categoryFromText(text: string): string | null {
 export const ADMIN_RE =
   /\b(desa|kelurahan|kecamatan|kabupaten|village|district|municipality|commune|sekolah|school|universitas|university|stasiun|station|airport|bandara|rumah sakit|hospital|dusun)\b/;
 
+/** Peristiwa sejarah, konflik, bencana, dll: artikelnya punya koordinat tetapi bukan tempat yang bisa dikunjungi. */
+const EVENT_RE =
+  /\b(pengepungan|pertempuran|peperangan|perang|pembantaian|pemberontakan|pemboman|pengeboman|serangan|penyerbuan|invasi|penaklukan|pendudukan|kerusuhan|insiden|tragedi|kecelakaan|kebakaran|gempa bumi|tsunami|banjir bandang|pemilihan umum|pemilu|konferensi|perjanjian|siege|battle|war|wars|massacre|uprising|rebellion|revolt|invasion|conquest|occupation|bombing|attack|assault|raid|riot|incident|disaster|tragedy|accident|crash|earthquake|eruption|election|treaty|conference|campaign|offensive|expedition|skirmish|mutiny|coup|genocide|famine|epidemic|pandemic|outbreak)\b/;
+
+/** Judul yang tetap tempat nyata walau memuat kata peristiwa (mis. "Museum Perang", "Monumen Pertempuran"). */
+const KEEP_RE = /\b(museum|monumen|monument|tugu|memorial|taman|park|benteng|fort|fortress|castle|makam|cemetery|kuburan|situs|site|bunker|goa|gua|cave)\b/;
+
+/** true bila halaman ini membahas peristiwa (bukan tempat). Dicek pada judul, deskripsi singkat, dan awal ringkasan. */
+export function isEventPage(title: string, description: string, intro: string): boolean {
+  const t = title.toLowerCase();
+  if (KEEP_RE.test(t)) return false;
+  if (EVENT_RE.test(t) || EVENT_RE.test(description.toLowerCase())) return true;
+  // Awal ringkasan: "Pengepungan Paris 885–86 adalah pengepungan yang ..."
+  return EVENT_RE.test(intro.slice(0, 70).toLowerCase());
+}
+
 const ICONS: Record<string, IconName> = {
   Pantai: 'water-outline',
   Museum: 'business-outline',

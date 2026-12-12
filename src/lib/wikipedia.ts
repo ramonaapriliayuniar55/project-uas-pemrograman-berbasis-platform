@@ -1,4 +1,4 @@
-import { ADMIN_RE, categoryFromText } from './category';
+import { ADMIN_RE, categoryFromText, isEventPage } from './category';
 import { API_UA } from './config';
 import { haversineKm, type Coord } from './geo';
 import { createLimiter, getJson, qs } from './http';
@@ -54,6 +54,8 @@ function toPlace(raw: RawPage, lang: Lang, strict: boolean): Place | null {
   if (!c || raw.missing) return null;
   const desc = raw.description ?? '';
   const first = (raw.extract ?? '').slice(0, 160);
+  // Buang artikel peristiwa (perang, pengepungan, bencana, dst): bukan tempat wisata.
+  if (isEventPage(raw.title, desc, first)) return null;
   const strong = categoryFromText(`${raw.title} ${desc}`);
   const category = strong ?? categoryFromText(first);
   if (strict) {
