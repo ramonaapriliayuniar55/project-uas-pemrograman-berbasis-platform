@@ -1,0 +1,11 @@
+CARA PASANG PEMBARUAN V3 TEMUWISATA (tampilan modern + fitur baru)
+
+1. Tutup server Expo di terminal (Ctrl + C).
+2. Di folder proyek (temuwisata), HAPUS folder "src" yang lama.
+3. Ekstrak zip ini, salin ke folder temuwisata: folder src, assets/places, supabase, README.md.
+   File .env milikmu JANGAN dihapus. package.json dan app.json tidak diubah.
+4. Di terminal VS Code:
+      npx expo install expo-linear-gradient
+      npx expo start -c
+5. Buka Supabase > SQL Editor > New query, tempel seluruh isi supabase/schema.sql > Run
+   (wajib, supaya Rencana Perjalanan dan fasilitas tempat buatan pengguna bisa tersimpan).

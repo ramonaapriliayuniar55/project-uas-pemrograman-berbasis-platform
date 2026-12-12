@@ -1,0 +1,12 @@
+Taruh foto tempat wisata di folder ini. Foto dipasang otomatis berdasarkan NAMA FILE:
+
+  museum-batik.jpg        -> Museum Batik Pekalongan
+  kauman.jpg              -> Kampung Batik Kauman
+  slamaran.jpg            -> Pantai Slamaran
+  pasir-kencana.jpg       -> Pantai Pasir Kencana
+  wonokerto.jpg           -> Pantai Wonokerto
+  curug-bidadari.jpg      -> Curug Bidadari
+  petungkriyono.jpg       -> Hutan Petungkriyono
+
+Ekstensi harus huruf kecil (.jpg / .jpeg / .png / .webp). Disarankan lebar 1000-1200 px
+agar aplikasi tetap ringan. Setelah itu jalankan ulang: npx expo start -c
